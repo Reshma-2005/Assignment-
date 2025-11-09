@@ -1,34 +1,21 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "./UI/Button";
 
-export const CalendarHeader = ({
-  monthLabel,
-  onPrev,
-  onNext,
-}: {
-  monthLabel: string;
-  onPrev: () => void;
-  onNext: () => void;
-}) => (
-  <div className="flex justify-between items-center mb-4">
-    <Button
+export const CalendarHeader = ({ monthLabel, onPrev, onNext }) => (
+  <div className="flex items-center justify-between mb-8">
+    <button
       onClick={onPrev}
-      className="p-2"
+      className="p-2 rounded-full bg-gray-100 hover:bg-gray-300 transition"
       aria-label="Previous month"
-      title="Previous month"
     >
-      <ChevronLeft aria-hidden="true" />
-    </Button>
-
-    <h2 className="text-xl font-semibold text-gray-800">{monthLabel}</h2>
-
-    <Button
+      <ChevronLeft />
+    </button>
+    <h2 className="text-2xl font-bold text-gray-800">{monthLabel}</h2>
+    <button
       onClick={onNext}
-      className="p-2"
+      className="p-2 rounded-full bg-gray-100 hover:bg-gray-300 transition"
       aria-label="Next month"
-      title="Next month"
     >
-      <ChevronRight aria-hidden="true" />
-    </Button>
+      <ChevronRight />
+    </button>
   </div>
 );
