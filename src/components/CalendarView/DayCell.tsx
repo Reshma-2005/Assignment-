@@ -1,38 +1,21 @@
 import { isSameMonth, isToday, format } from "date-fns";
 import clsx from "clsx";
 
-interface DayCellProps {
-  day: Date;
-  currentDate: Date;
-}
-
-export const DayCell = ({ day, currentDate }: DayCellProps) => {
+export const DayCell = ({ day, currentDate }) => {
   const outsideMonth = !isSameMonth(day, currentDate);
   const today = isToday(day);
 
   return (
     <div
       className={clsx(
-        "border border-neutral-200 h-32 p-2 transition-colors cursor-pointer select-none",
-        !outsideMonth && !today && "hover:bg-neutral-50"
+        "flex items-center justify-center aspect-square border rounded-xl select-none cursor-pointer transition",
+        outsideMonth ? "bg-gray-50 text-gray-300" : "bg-white text-gray-800 hover:bg-blue-50",
+        today && "bg-blue-500 text-white font-extrabold shadow-md"
       )}
+      style={{ minHeight: 60 }}
+      title={format(day, "yyyy-MM-dd")}
     >
-      <div className="flex justify-between items-start mb-1">
-        {today ? (
-          <span className="w-6 h-6 bg-primary-500 rounded-full text-white text-xs flex items-center justify-center font-bold">
-            {format(day, "d")}
-          </span>
-        ) : (
-          <span
-            className={clsx(
-              "text-sm font-medium",
-              outsideMonth ? "text-gray-400" : "text-neutral-900"
-            )}
-          >
-            {format(day, "d")}
-          </span>
-        )}
-      </div>
+      <span className="text-lg">{format(day, "d")}</span>
     </div>
   );
 };
